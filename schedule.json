@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-08T07:51+09:00",
+  "updatedAt": "2026-12-01T10:06+09:00",
   "source": "https://www.jleague.jp/match/search/",
   "matches": [
     {
@@ -12856,6 +12856,20 @@
       "awayScore": null
     },
     {
+      "id": "J3-2026121215",
+      "date": "2026-12-12",
+      "time": "15:00",
+      "league": "J3",
+      "home": "ＦＣ大阪",
+      "away": "ＳＣ相模原",
+      "stadium": "BASICスタジアム東員",
+      "url": "https://www.jleague.jp/match/j3/2026/121215/",
+      "status": "scheduled",
+      "statusText": "",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
       "id": "J1-2026121203",
       "date": "2026-12-12",
       "time": "16:00",
@@ -12864,20 +12878,6 @@
       "away": "東京ヴェルディ",
       "stadium": "パナソニック スタジアム 吹田",
       "url": "https://www.jleague.jp/match/j1/2026/121203/",
-      "status": "scheduled",
-      "statusText": "",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
-      "id": "J3-2026121215",
-      "date": "2026-12-12",
-      "time": "未定",
-      "league": "J3",
-      "home": "ＦＣ大阪",
-      "away": "ＳＣ相模原",
-      "stadium": "未定",
-      "url": "https://www.jleague.jp/match/j3/2026/121215/",
       "status": "scheduled",
       "statusText": "",
       "homeScore": null,
@@ -21004,5 +21004,5 @@
       }
     ]
   },
-  "standingsUpdatedAt": "2026-11-30T08:46+09:00"
+  "standingsUpdatedAt": "2026-12-01T10:06+09:00"
 }
