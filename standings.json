@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-04T04:22+09:00",
+  "updatedAt": "2026-12-05T05:19+09:00",
   "source": "https://www.jleague.jp/standings/",
   "leagues": {
     "J1": [
       {
         "rank": "1",
         "team": "ＦＣ東京",
-        "points": "38",
-        "played": "17",
-        "won": "11",
+        "points": "41",
+        "played": "18",
+        "won": "12",
         "drawn": "5",
         "lost": "1",
-        "goalsFor": "39",
+        "goalsFor": "40",
         "goalsAgainst": "11",
-        "goalDifference": "28"
+        "goalDifference": "29"
       },
       {
         "rank": "2",
@@ -67,13 +67,13 @@
         "rank": "6",
         "team": "川崎フロンターレ",
         "points": "28",
-        "played": "17",
+        "played": "18",
         "won": "8",
         "drawn": "4",
-        "lost": "5",
+        "lost": "6",
         "goalsFor": "32",
-        "goalsAgainst": "27",
-        "goalDifference": "5"
+        "goalsAgainst": "28",
+        "goalDifference": "4"
       },
       {
         "rank": "7",
