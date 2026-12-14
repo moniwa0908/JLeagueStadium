@@ -20544,14 +20544,14 @@
       {
         "rank": "1",
         "team": "ＦＣ東京",
-        "points": "41",
-        "played": "18",
-        "won": "12",
+        "points": "44",
+        "played": "19",
+        "won": "13",
         "drawn": "5",
         "lost": "1",
-        "goalsFor": "40",
-        "goalsAgainst": "11",
-        "goalDifference": "29"
+        "goalsFor": "43",
+        "goalsAgainst": "12",
+        "goalDifference": "31"
       },
       {
         "rank": "2",
@@ -20616,14 +20616,14 @@
       {
         "rank": "7",
         "team": "川崎フロンターレ",
-        "points": "28",
-        "played": "18",
-        "won": "8",
+        "points": "31",
+        "played": "19",
+        "won": "9",
         "drawn": "4",
         "lost": "6",
-        "goalsFor": "32",
+        "goalsFor": "35",
         "goalsAgainst": "28",
-        "goalDifference": "4"
+        "goalDifference": "7"
       },
       {
         "rank": "8",
@@ -20653,16 +20653,28 @@
         "rank": "10",
         "team": "浦和レッズ",
         "points": "24",
-        "played": "18",
+        "played": "19",
         "won": "7",
         "drawn": "3",
-        "lost": "8",
+        "lost": "9",
         "goalsFor": "26",
-        "goalsAgainst": "34",
-        "goalDifference": "-8"
+        "goalsAgainst": "37",
+        "goalDifference": "-11"
       },
       {
         "rank": "11",
+        "team": "名古屋グランパス",
+        "points": "23",
+        "played": "19",
+        "won": "6",
+        "drawn": "5",
+        "lost": "8",
+        "goalsFor": "19",
+        "goalsAgainst": "25",
+        "goalDifference": "-6"
+      },
+      {
+        "rank": "12",
         "team": "京都サンガF.C.",
         "points": "22",
         "played": "18",
@@ -20672,18 +20684,6 @@
         "goalsFor": "26",
         "goalsAgainst": "29",
         "goalDifference": "-3"
-      },
-      {
-        "rank": "12",
-        "team": "名古屋グランパス",
-        "points": "22",
-        "played": "18",
-        "won": "6",
-        "drawn": "4",
-        "lost": "8",
-        "goalsFor": "18",
-        "goalsAgainst": "24",
-        "goalDifference": "-6"
       },
       {
         "rank": "13",
@@ -20711,6 +20711,18 @@
       },
       {
         "rank": "15",
+        "team": "水戸ホーリーホック",
+        "points": "20",
+        "played": "19",
+        "won": "5",
+        "drawn": "5",
+        "lost": "9",
+        "goalsFor": "18",
+        "goalsAgainst": "29",
+        "goalDifference": "-11"
+      },
+      {
+        "rank": "16",
         "team": "ガンバ大阪",
         "points": "19",
         "played": "18",
@@ -20720,18 +20732,6 @@
         "goalsFor": "19",
         "goalsAgainst": "26",
         "goalDifference": "-7"
-      },
-      {
-        "rank": "16",
-        "team": "水戸ホーリーホック",
-        "points": "19",
-        "played": "18",
-        "won": "5",
-        "drawn": "4",
-        "lost": "9",
-        "goalsFor": "17",
-        "goalsAgainst": "28",
-        "goalDifference": "-11"
       },
       {
         "rank": "17",
@@ -20773,13 +20773,13 @@
         "rank": "20",
         "team": "アビスパ福岡",
         "points": "8",
-        "played": "18",
+        "played": "19",
         "won": "2",
         "drawn": "2",
-        "lost": "14",
-        "goalsFor": "15",
-        "goalsAgainst": "30",
-        "goalDifference": "-15"
+        "lost": "15",
+        "goalsFor": "16",
+        "goalsAgainst": "33",
+        "goalDifference": "-17"
       }
     ],
     "J2": [
@@ -21267,5 +21267,5 @@
       }
     ]
   },
-  "standingsUpdatedAt": "2026-12-13T16:22+09:00"
+  "standingsUpdatedAt": "2026-12-14T12:17+09:00"
 }
