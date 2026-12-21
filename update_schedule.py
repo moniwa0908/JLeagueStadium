@@ -72,6 +72,68 @@ def fetch_month(league, month, previous):
             payload = json.loads(script.group(1))[1]
         except (json.JSONDecodeError, IndexError, TypeError):
             continue
+
+        # 表示部品は複数のFlightスクリプトに分割されることがあり、特に各日
+        # の先頭試合はホーム側とアウェイ側が別スクリプトになる場合がある。
+        # scheduleListには1試合分の情報がまとまっているので、こちらを優先して
+        # 復元する。画面構造が分割されても時刻・チーム・会場を取得できる。
+        schedule_marker = '"scheduleList":'
+        search_from = 0
+        while True:
+            position = payload.find(schedule_marker, search_from)
+            if position < 0:
+                break
+            search_from = position + len(schedule_marker)
+            try:
+                schedule_list, _ = json.JSONDecoder().raw_decode(payload[search_from:])
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(schedule_list, list):
+                continue
+            for period in schedule_list:
+                if not isinstance(period, dict):
+                    continue
+                for schedule in period.get("schedules", []):
+                    if not isinstance(schedule, dict):
+                        continue
+                    for item in schedule.get("matches", []):
+                        if not isinstance(item, dict):
+                            continue
+                        match_id = str(item.get("id", ""))
+                        detail_href = str(item.get("detailHref", ""))
+                        if (
+                            not re.fullmatch(rf"{year}\d{{6}}", match_id)
+                            or not re.fullmatch(rf"/match/{lower}/{year}/\d{{6}}/?", detail_href)
+                        ):
+                            continue
+                        home_team = item.get("homeTeam") or {}
+                        away_team = item.get("awayTeam") or {}
+                        home = home_team.get("fullName") or home_team.get("name") or ""
+                        away = away_team.get("fullName") or away_team.get("name") or ""
+                        if not home or not away:
+                            continue
+                        home_score = home_team.get("score")
+                        away_score = away_team.get("score")
+                        finished = (
+                            item.get("state") == "game-over"
+                            and isinstance(home_score, int)
+                            and isinstance(away_score, int)
+                        )
+                        matches[match_id] = {
+                            "id": f"{league}-{match_id}",
+                            "date": f"{match_id[:4]}-{match_id[4:6]}-{match_id[6:8]}",
+                            "time": item.get("time") or "未定",
+                            "league": league,
+                            "home": home,
+                            "away": away,
+                            "stadium": item.get("stadiumFullName") or item.get("stadiumName") or "会場未定",
+                            "url": f"{BASE}{detail_href.rstrip('/')}/",
+                            "status": "finished" if finished else "scheduled",
+                            "statusText": "試合終了" if finished else "",
+                            "homeScore": home_score if finished else None,
+                            "awayScore": away_score if finished else None,
+                        }
+
         for line in payload.splitlines():
             if f"/match/{lower}/{year}/" not in line or "m-schedule__team-home" not in line:
                 continue
