@@ -379,7 +379,23 @@ def main():
         for league in LEAGUES:
             found = 0
             for month in update_month_keys(now, bool(previous), full_season):
-                for match in fetch_month(league, month, previous):
+                month_matches = fetch_month(league, month, previous)
+
+                # 開催日が確定すると試合IDも日付に合わせて変わるため、単純な
+                # 上書きでは確定前の「未定」カードが残り、古いURLが404になる。
+                # 月間データを完全に取得できた後、そのリーグ・月の保存済み
+                # カードをいったん取り除き、公式の最新一覧へ丸ごと入れ替える。
+                date_prefix = f"{month[:4]}-{month[4:]}-"
+                stale_ids = [
+                    match_id
+                    for match_id, saved in matches.items()
+                    if saved.get("league") == league
+                    and str(saved.get("date", "")).startswith(date_prefix)
+                ]
+                for match_id in stale_ids:
+                    del matches[match_id]
+
+                for match in month_matches:
                     matches[match["id"]] = match
                     found += 1
                 time.sleep(0.25)
