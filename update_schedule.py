@@ -101,6 +101,69 @@ def fetch_month(league, month, previous):
             "awayScore": score_values[1] if finished else None,
             }
 
+    # Flightデータでは、一部の試合が別の単位に分割されて正規表現で拾えない
+    # ことがある。画面用HTMLには同じ試合が完全なカードとして入っているため、
+    # Flightから漏れた試合だけHTMLカードから補完する。
+    card_xpath = "//div[contains(concat(' ', normalize-space(@class), ' '), ' m-schedule ')][@id]"
+    class_xpath = "contains(concat(' ', normalize-space(@class), ' '), ' {} ')"
+
+    def node_text(nodes):
+        if not nodes:
+            return ""
+        return " ".join(nodes[0].text_content().split())
+
+    for card in root.xpath(card_xpath):
+        match_id = card.get("id", "")
+        if not match_id.isdigit() or match_id in matches:
+            continue
+        hrefs = card.xpath(f".//a[contains(@href, '/match/{lower}/{year}/')]/@href")
+        href = next((value for value in hrefs if re.search(rf"/match/{lower}/{year}/\d{{6}}/?$", value)), "")
+        href_match = re.search(rf"/match/{lower}/{year}/(\d{{6}})/?$", href)
+        if not href_match:
+            continue
+
+        home_nodes = card.xpath(
+            f".//*[{class_xpath.format('m-schedule__team-home')}]"
+            f"//*[{class_xpath.format('m-schedule__team-name')} and @data-media='pc']"
+        )
+        away_nodes = card.xpath(
+            f".//*[{class_xpath.format('m-schedule__team-away')}]"
+            f"//*[{class_xpath.format('m-schedule__team-name')} and @data-media='pc']"
+        )
+        home = node_text(home_nodes)
+        away = node_text(away_nodes)
+        if not home or not away:
+            continue
+
+        kickoff = node_text(card.xpath(f".//*[{class_xpath.format('m-schedule__time-text')}]"))
+        if not kickoff:
+            kickoff = node_text(card.xpath(f".//*[{class_xpath.format('m-schedule__status-time')}]"))
+        stadium = node_text(
+            card.xpath(f".//*[{class_xpath.format('m-schedule__info-stadium')} and @data-media='pc']")
+        )
+        score_values = []
+        for score_node in card.xpath(f".//*[{class_xpath.format('m-schedule__score')}]"):
+            score_text = " ".join(score_node.text_content().split())
+            if score_text.isdigit():
+                score_values.append(int(score_text))
+        finished = bool(
+            card.xpath(f".//*[{class_xpath.format('m-schedule__game-over-text')}]")
+        ) and len(score_values) >= 2
+        matches[match_id] = {
+            "id": f"{league}-{match_id}",
+            "date": f"{match_id[:4]}-{match_id[4:6]}-{match_id[6:8]}",
+            "time": kickoff or "未定",
+            "league": league,
+            "home": home,
+            "away": away,
+            "stadium": stadium or "会場未定",
+            "url": f"{BASE}/match/{lower}/{year}/{href_match.group(1)}/",
+            "status": "finished" if finished else "scheduled",
+            "statusText": "試合終了" if finished else "",
+            "homeScore": score_values[0] if finished else None,
+            "awayScore": score_values[1] if finished else None,
+        }
+
     # 公式サイトでは、終了後しばらく経った試合の詳細データが月間ページから
     # 一部省略されることがある。その場合は保存済みの確定結果を引き継ぐ。
     missing = sorted(expected_ids - matches.keys())
@@ -265,9 +328,10 @@ def main():
             raise RuntimeError("日程を1件も取得できませんでした。既存データを更新しません。")
     except Exception as error:
         write_standings(now, standings)
-        print(f"warning: 日程は更新できませんでしたが、順位表は更新しました: {error}", file=sys.stderr)
-        print(f"updated standings: {', '.join(f'{league}={len(rows)}' for league, rows in standings.items())}")
-        return
+        print(f"error: 日程を更新できませんでした: {error}", file=sys.stderr)
+        # 日程更新に失敗したのにActionsが緑のSuccessになると異常に気づけない。
+        # 失敗を再送出し、ワークフローを赤で終了させる。
+        raise
     scorer_targets = []
     for match in matches.values():
         old = previous.get(match["id"], {})
