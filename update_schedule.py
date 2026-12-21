@@ -26,8 +26,8 @@ def season_month_keys(now):
         yield f"{value // 12:04d}{value % 12 + 1:02d}"
 
 
-def update_month_keys(now, has_previous):
-    if not has_previous:
+def update_month_keys(now, has_previous, full_season=False):
+    if not has_previous or full_season:
         yield from season_month_keys(now)
         return
     # 通常更新は今月と翌月だけを取り直す。ほかの月は保存済み日程を維持し、
@@ -233,6 +233,7 @@ def write_standings(now, standings):
 
 def main():
     now = datetime.now(ZoneInfo("Asia/Tokyo"))
+    full_season = "--full-season" in sys.argv
     previous = {}
     schedule_path = ROOT / "schedule.json"
     if schedule_path.exists():
@@ -252,7 +253,7 @@ def main():
     try:
         for league in LEAGUES:
             found = 0
-            for month in update_month_keys(now, bool(previous)):
+            for month in update_month_keys(now, bool(previous), full_season):
                 for match in fetch_month(league, month, previous):
                     matches[match["id"]] = match
                     found += 1
@@ -292,7 +293,8 @@ def main():
     }
     (ROOT / "schedule.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_standings(now, standings)
-    print(f"updated {len(matches)} matches: {league_counts}")
+    update_mode = "full season" if full_season else "current and next month"
+    print(f"updated {len(matches)} matches ({update_mode}): {league_counts}")
     print(f"updated standings: {', '.join(f'{league}={len(rows)}' for league, rows in standings.items())}")
 
 
