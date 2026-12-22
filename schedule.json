@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T09:09+09:00",
+  "updatedAt": "2026-12-23T03:46+09:00",
   "source": "https://www.jleague.jp/match/search/",
   "matches": [
     {
@@ -18337,20 +18337,6 @@
       "awayScorers": []
     },
     {
-      "id": "J3-2026120613",
-      "date": "2026-12-06",
-      "time": "未定",
-      "league": "J3",
-      "home": "カマタマーレ讃岐",
-      "away": "福島ユナイテッドＦＣ",
-      "stadium": "四国化成ＭＥＧＬＩＯスタジアム",
-      "url": "https://www.jleague.jp/match/j3/2026/120613/",
-      "status": "scheduled",
-      "statusText": "",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
       "id": "J3-2026120916",
       "date": "2026-12-09",
       "time": "18:00",
@@ -27389,5 +27375,5 @@
       }
     ]
   },
-  "standingsUpdatedAt": "2026-12-22T09:09+09:00"
+  "standingsUpdatedAt": "2026-12-23T03:46+09:00"
 }
