@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T06:30+09:00",
+  "updatedAt": "2026-12-27T09:36+09:00",
   "source": "https://www.jleague.jp/match/search/",
   "matches": [
     {
@@ -22615,6 +22615,20 @@
       "awayScore": null
     },
     {
+      "id": "J3-2027033101",
+      "date": "2027-03-31",
+      "time": "19:00",
+      "league": "J3",
+      "home": "カマタマーレ讃岐",
+      "away": "福島ユナイテッドＦＣ",
+      "stadium": "四国化成ＭＥＧＬＩＯスタジアム",
+      "url": "https://www.jleague.jp/match/j3/2027/033101/",
+      "status": "scheduled",
+      "statusText": "",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
       "id": "J1-2027040201",
       "date": "2027-04-02",
       "time": "19:00",
@@ -23253,6 +23267,20 @@
       "away": "レノファ山口ＦＣ",
       "stadium": "平和堂ＨＡＴＯスタジアム",
       "url": "https://www.jleague.jp/match/j3/2027/041025/",
+      "status": "scheduled",
+      "statusText": "",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "id": "J3-2027041040",
+      "date": "2027-04-10",
+      "time": "14:00",
+      "league": "J3",
+      "home": "福島ユナイテッドＦＣ",
+      "away": "ザスパ群馬",
+      "stadium": "とうほう・みんなのスタジアム",
+      "url": "https://www.jleague.jp/match/j3/2027/041040/",
       "status": "scheduled",
       "statusText": "",
       "homeScore": null,
@@ -27375,5 +27403,5 @@
       }
     ]
   },
-  "standingsUpdatedAt": "2026-12-27T06:30+09:00"
+  "standingsUpdatedAt": "2026-12-27T09:36+09:00"
 }
